@@ -13,9 +13,9 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "ADOL FOSTER HOME | Adult Foster Home in Tampa",
+  title: "ADOL GROUP SERVICES PARTNERS | Adult Foster Home in Tampa",
   description:
-    "ADOL FOSTER HOME is a very caring and comfy adult foster home in Tampa, Florida.",
+    "ADOL GROUP SERVICES PARTNERS is a caring and comfortable adult foster home in Tampa, Florida.",
   icons: {
     icon: "/logo.png",
     apple: "/logo.png",

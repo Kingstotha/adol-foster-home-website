@@ -1,7 +1,12 @@
 {
   "permissions": {
     "allow": [
-      "Bash(find 'C:/adol-foster-home website' -type f -name *.json -o -name *.ts -o -name *.tsx -o -name *.js -o -name *.jsx -o -name *.css -o -name *.md -o -name .env*)"
+      "Bash(find 'C:/adol-foster-home website' -type f -name *.json -o -name *.ts -o -name *.tsx -o -name *.js -o -name *.jsx -o -name *.css -o -name *.md -o -name .env*)",
+      "Bash(cp \"/c/Users/kings/Downloads/adol-photos/PHOTO-2026-04-02-19-55-53.jpg\" \"C:/adol-foster-home website/public/photos/dining-area.jpg\")",
+      "Bash(cp \"/c/Users/kings/Downloads/adol-photos/PHOTO-2026-04-02-19-55-54.jpg\" \"C:/adol-foster-home website/public/photos/bedroom-tv.jpg\")",
+      "Bash(cp \"/c/Users/kings/Downloads/adol-photos/PHOTO-2026-04-02-19-55-54 \\(1\\).jpg\" \"C:/adol-foster-home website/public/photos/living-kitchen-view.jpg\")",
+      "Bash(cp \"/c/Users/kings/Downloads/adol-photos/PHOTO-2026-04-02-19-55-54 \\(2\\).jpg\" \"C:/adol-foster-home website/public/photos/bathroom-blue.jpg\")",
+      "Bash(cp \"/c/Users/kings/Downloads/adol-photos/PHOTO-2026-04-02-19-55-54 \\(3\\).jpg\" \"C:/adol-foster-home website/public/photos/kitchen.jpg\")"
     ]
   }
 }
