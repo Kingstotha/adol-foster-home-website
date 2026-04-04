@@ -5,18 +5,6 @@ import emailjs from "@emailjs/browser";
 
 /* ------------------------------------------------------------------ */
 /*  EMAILJS CONFIGURATION                                             */
-/*  Replace these three values with your real EmailJS credentials.    */
-/*                                                                     */
-/*  1. Create a free account at https://www.emailjs.com               */
-/*  2. Add an email service (e.g. Gmail) → copy the Service ID       */
-/*  3. Create an email template → copy the Template ID               */
-/*  4. Go to Account → API Keys → copy your Public Key              */
-/*                                                                     */
-/*  Your EmailJS template should use these variable names:            */
-/*    {{from_name}}  — sender's name                                  */
-/*    {{from_email}} — sender's email                                 */
-/*    {{phone}}      — sender's phone (optional)                      */
-/*    {{message}}    — the message body                               */
 /* ------------------------------------------------------------------ */
 const EMAILJS_SERVICE_ID = "service_ldkopqg";
 const EMAILJS_TEMPLATE_ID = "template_dz58hgr";
@@ -34,16 +22,25 @@ export function ContactForm() {
 
     setStatus("sending");
 
+    const form = formRef.current;
+    const data = new FormData(form);
+
     try {
-      await emailjs.sendForm(
+      await emailjs.send(
         EMAILJS_SERVICE_ID,
         EMAILJS_TEMPLATE_ID,
-        formRef.current,
+        {
+          from_name: data.get("from_name") as string,
+          from_email: data.get("from_email") as string,
+          phone: data.get("phone") as string,
+          message: data.get("message") as string,
+        },
         EMAILJS_PUBLIC_KEY,
       );
       setStatus("success");
-      formRef.current.reset();
-    } catch {
+      form.reset();
+    } catch (err) {
+      console.error("EmailJS error:", err);
       setStatus("error");
     }
   }
