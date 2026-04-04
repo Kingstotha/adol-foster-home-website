@@ -44,17 +44,17 @@ export const aboutValues = [
   {
     title: "Comfort comes first",
     description:
-      "Everything here — the rooms, the routines, the little details — is set up so people feel at ease.",
+      "We want every part of the home, from the rooms to the daily routine, to feel calm, comfortable, and welcoming.",
   },
   {
     title: "We pay attention",
     description:
-      "Everyone's different, and we make sure the care we give fits each person, not the other way around.",
+      "Every resident is different, and we take the time to understand what each person needs and what helps them feel supported.",
   },
   {
     title: "Good days, every day",
     description:
-      "Home-cooked meals, friendly conversation, and a relaxed pace that lets people enjoy their day.",
+      "We believe daily life should feel peaceful and enjoyable, with good meals, kind conversation, and a relaxed atmosphere.",
   },
 ] as const;
 
@@ -68,37 +68,37 @@ export const serviceCards = [
     icon: "🛡️",
     title: "24/7 supervision & support",
     description:
-      "Someone is always here. Day or night, residents have the support they need to feel safe and comfortable.",
+      "Support is available at all times so residents can feel safe, comfortable, and cared for throughout the day.",
   },
   {
     icon: "🤝",
     title: "Personal care assistance",
     description:
-      "Help with bathing, dressing, grooming, and other daily routines — always done with respect and privacy.",
+      "We provide help with daily personal care in a way that respects each resident's comfort, privacy, and dignity.",
   },
   {
     icon: "💊",
     title: "Medication management",
     description:
-      "We keep track of medications and make sure everything is taken on time and according to plan.",
+      "We help residents stay on track with their medications and make sure their care routine is followed properly.",
   },
   {
     icon: "🍽️",
     title: "Meals & nutrition",
     description:
-      "Home-cooked meals and snacks throughout the day, served together at the table like a real family.",
+      "Residents enjoy home-style meals and snacks in a setting that feels warm, familiar, and comfortable.",
   },
   {
     icon: "🛏️",
     title: "Private & semi-private rooms",
     description:
-      "Clean, comfortable rooms where residents can rest, have quiet time, or make the space their own.",
+      "Our rooms are clean, comfortable, and designed to give residents space to rest and feel at ease.",
   },
   {
     icon: "🚗",
     title: "Transportation assistance",
     description:
-      "We help arrange rides to doctor's appointments, errands, or anywhere else residents need to go.",
+      "We help make transportation easier for appointments, errands, and other important needs.",
   },
 ] as const;
 
@@ -108,39 +108,39 @@ export const serviceCards = [
 export const whyChooseCards = [
   {
     icon: "❤️",
-    title: "People actually care here",
+    title: "People truly care here",
     description:
-      "This isn't just a place to stay. Our team genuinely cares about the people who live here — you can feel it when you walk in.",
+      "The people in this home care deeply about the residents and work hard to create a kind and supportive environment.",
   },
   {
     icon: "🌟",
     title: "Real, personal attention",
     description:
-      "Because we're small, we know every resident by name, by preference, by the things that make them smile.",
+      "Because our home is smaller, we are able to give each resident more personal care and attention.",
   },
   {
     icon: "🏡",
     title: "It feels like a real home",
     description:
-      "No long hallways or fluorescent lights. Just a warm, lived-in home with comfortable furniture and a kitchen that smells like dinner.",
+      "Our goal is to create a space that feels warm, peaceful, and welcoming from the moment you walk in.",
   },
   {
     icon: "👨‍👩‍👧",
     title: "Families are always welcome",
     description:
-      "We keep families in the loop and make it easy to visit. Your loved one is in our care, but they're still part of yours.",
+      "We want families to feel involved, informed, and comfortable staying connected with their loved ones.",
   },
   {
     icon: "🕐",
     title: "Visit anytime",
     description:
-      "We offer 24/7 scheduled visiting hours because we know family time doesn't follow a 9-to-5 schedule.",
+      "We offer 24/7 scheduled visiting hours so families have the flexibility to visit at times that work best for them.",
   },
   {
     icon: "🤲",
     title: "Treated with dignity, always",
     description:
-      "Every person here is treated the way we'd want our own family treated — with kindness, patience, and respect.",
+      "Every resident is treated with kindness, respect, and the level of care we would want for our own loved ones.",
   },
 ] as const;
 
@@ -163,19 +163,19 @@ export const getStartedSteps = [
     step: "1",
     title: "Give Us a Call",
     description:
-      "Pick up the phone or send us a message. No pressure — we're happy to answer questions and just talk things through.",
+      "Call us or send us a message anytime. We are happy to answer your questions and help you learn more about the home.",
   },
   {
     step: "2",
     title: "Come See the Home",
     description:
-      "Schedule a time to visit. Walk through the rooms, sit in the living area, meet the people who work here. Get a feel for the place.",
+      "Schedule a visit to see the home, walk through the space, and get a better sense of the environment.",
   },
   {
     step: "3",
     title: "Move In When You're Ready",
     description:
-      "When it feels right, we'll handle the details together and make sure the move-in goes smoothly for everyone.",
+      "When the time feels right, we will help guide you through the next steps and make the transition as smooth as possible.",
   },
 ] as const;
 

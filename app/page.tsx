@@ -133,27 +133,27 @@ export default function Home() {
                 <SectionHeading
                   eyebrow="About Us"
                   title="This Is More Than a Care Home"
-                  description="It's a place where people actually want to be."
+                  description="It is a place where people feel comfortable, cared for, and at home."
                 />
                 <div className="about-content">
                   <p>
                     {businessInfo.name} is a small adult foster home in Tampa
-                    where residents get the kind of attention you just can&rsquo;t
-                    find in a big facility. We help with the day-to-day stuff
-                    &mdash; meals, medication, personal care &mdash; but what
-                    really sets us apart is how we do it. With patience, with
-                    kindness, and with real relationships.
+                    where residents receive personal attention in a calm and
+                    caring setting. We help with everyday needs such as meals,
+                    medication, and personal care, but what matters most to us
+                    is how we care for people. We believe kindness, patience,
+                    and genuine connection should be part of daily life.
                   </p>
                   <p>
-                    We keep the home small on purpose. Fewer residents means
-                    more one-on-one time, stronger bonds, and a setting that
-                    actually feels like someone&rsquo;s house &mdash; because it is.
-                    The living room has comfortable chairs, the kitchen smells
-                    like dinner, and the pace of life is calm and unhurried.
+                    We keep the home small so each resident can receive the
+                    time, support, and attention they deserve. That also helps
+                    create a warm and peaceful environment that feels like home.
+                    From the living room to the kitchen, everything is meant to
+                    feel comfortable, familiar, and welcoming.
                   </p>
                   <p>
-                    Families trust us because we care the way they would. And
-                    honestly, that&rsquo;s the only standard we hold ourselves to.
+                    Families trust us because we care for their loved ones with
+                    compassion, respect, and sincerity every day.
                   </p>
                 </div>
               </div>
@@ -198,10 +198,10 @@ export default function Home() {
           </div>
           <ScrollReveal delay={2}>
             <p className="mission-statement">
-              We started this home because we believe everyone &mdash; no
-              matter their age or situation &mdash; deserves to be treated
-              with warmth and respect. That&rsquo;s not a mission statement on
-              a wall. It&rsquo;s just how we do things, every single day.
+              We created this home with the belief that every person deserves
+              to be treated with dignity, kindness, and respect. These values
+              guide the way we care for people each day and shape the kind of
+              home we want this to be.
             </p>
           </ScrollReveal>
         </div>
@@ -213,8 +213,9 @@ export default function Home() {
           <div className="cta-banner-inner">
             <h2>Looking for the Right Place for Your Loved One?</h2>
             <p>
-              We&rsquo;d love to talk. Whether you have questions, want to
-              schedule a visit, or just need someone to listen &mdash; we&rsquo;re here.
+              We would be glad to speak with you. Whether you have questions,
+              want to schedule a visit, or simply want to learn more, we are
+              here to help.
             </p>
             <div className="cta-buttons">
               <a href={businessInfo.phoneHref} className="button button-gold">
@@ -244,8 +245,8 @@ export default function Home() {
           <ScrollReveal>
             <SectionHeading
               eyebrow="What We Help With"
-              title="Everyday Support, Done Right"
-              description="Here's a look at the kind of care and help we provide every day."
+              title="Everyday Support You Can Count On"
+              description="Here are some of the ways we help support residents each day."
               align="center"
             />
           </ScrollReveal>
@@ -274,8 +275,8 @@ export default function Home() {
               <div className="why-us-text">
                 <SectionHeading
                   eyebrow="Why Families Choose Us"
-                  title="Because It Actually Feels Different Here"
-                  description="Families pick us because they can tell — from the first visit — that this place is different."
+                  title="Because It Truly Feels Different Here"
+                  description="Families often notice right away that this is a place built on care, comfort, and genuine attention."
                 />
                 <a href="#contact" className="button button-solid">
                   Get in Touch
@@ -406,7 +407,7 @@ export default function Home() {
             <SectionHeading
               eyebrow="Ready to Learn More?"
               title="Here&rsquo;s How to Get Started"
-              description="No rush, no pressure. Just three simple steps."
+              description="Getting started is simple, and we are here to help at every step."
               align="center"
             />
           </ScrollReveal>
