@@ -533,9 +533,10 @@ export default function Home() {
             </ScrollReveal>
 
             <ScrollReveal delay={2}>
-              {/* EmailJS integration: Add your service ID, template ID,
-                  and public key in components/contact-form.tsx when
-                  live form delivery is ready. */}
+              {/* EmailJS integration: Set NEXT_PUBLIC_EMAILJS_SERVICE_ID,
+                  NEXT_PUBLIC_EMAILJS_TEMPLATE_ID, and
+                  NEXT_PUBLIC_EMAILJS_PUBLIC_KEY when live form delivery
+                  is ready. */}
               <ContactForm />
             </ScrollReveal>
           </div>

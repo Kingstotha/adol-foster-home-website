@@ -1,16 +1,45 @@
 "use client";
 
+import emailjs, { EmailJSResponseStatus } from "@emailjs/browser";
 import { FormEvent, useRef, useState } from "react";
-import emailjs from "@emailjs/browser";
 
 /* ------------------------------------------------------------------ */
 /*  EMAILJS CONFIGURATION                                             */
 /* ------------------------------------------------------------------ */
-const EMAILJS_SERVICE_ID = "service_ldkopqg";
-const EMAILJS_TEMPLATE_ID = "template_dz58hgr";
-const EMAILJS_PUBLIC_KEY = "5CI86ngsKD1NtRf2D";
+const EMAILJS_CONFIG = {
+  serviceId: process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID ?? "YOUR_SERVICE_ID",
+  templateId:
+    process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID ?? "YOUR_TEMPLATE_ID",
+  publicKey: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY ?? "YOUR_PUBLIC_KEY",
+} as const;
+
+// These names must match the EmailJS template variables exactly.
+const EMAILJS_FIELD_NAMES = {
+  fromName: "from_name",
+  fromEmail: "from_email",
+  phone: "phone",
+  message: "message",
+} as const;
+
+const EMAILJS_PLACEHOLDERS = new Set([
+  "YOUR_SERVICE_ID",
+  "YOUR_TEMPLATE_ID",
+  "YOUR_PUBLIC_KEY",
+]);
 
 type Status = "idle" | "sending" | "success" | "error";
+
+function getFormValue(formData: FormData, fieldName: string) {
+  return String(formData.get(fieldName) ?? "");
+}
+
+function hasPlaceholderConfig() {
+  return (
+    EMAILJS_PLACEHOLDERS.has(EMAILJS_CONFIG.serviceId) ||
+    EMAILJS_PLACEHOLDERS.has(EMAILJS_CONFIG.templateId) ||
+    EMAILJS_PLACEHOLDERS.has(EMAILJS_CONFIG.publicKey)
+  );
+}
 
 export function ContactForm() {
   const formRef = useRef<HTMLFormElement>(null);
@@ -24,23 +53,76 @@ export function ContactForm() {
 
     const form = formRef.current;
     const data = new FormData(form);
+    const submittedFieldNames = Array.from(data.keys());
+    const templateParams = {
+      [EMAILJS_FIELD_NAMES.fromName]: getFormValue(
+        data,
+        EMAILJS_FIELD_NAMES.fromName,
+      ),
+      [EMAILJS_FIELD_NAMES.fromEmail]: getFormValue(
+        data,
+        EMAILJS_FIELD_NAMES.fromEmail,
+      ),
+      [EMAILJS_FIELD_NAMES.phone]: getFormValue(data, EMAILJS_FIELD_NAMES.phone),
+      [EMAILJS_FIELD_NAMES.message]: getFormValue(
+        data,
+        EMAILJS_FIELD_NAMES.message,
+      ),
+    };
+    const payloadFieldNames = Object.keys(templateParams);
+
+    console.debug(
+      `[EmailJS] Submitted form field names: ${JSON.stringify(submittedFieldNames)}`,
+    );
+    console.debug(
+      `[EmailJS] Template payload field names: ${JSON.stringify(payloadFieldNames)}`,
+    );
+
+    if (hasPlaceholderConfig()) {
+      console.error(
+        "[EmailJS] Missing configuration. Set NEXT_PUBLIC_EMAILJS_SERVICE_ID, NEXT_PUBLIC_EMAILJS_TEMPLATE_ID, and NEXT_PUBLIC_EMAILJS_PUBLIC_KEY before submitting the form.",
+      );
+      setStatus("error");
+      return;
+    }
 
     try {
-      await emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
+      const response = await emailjs.send(
+        EMAILJS_CONFIG.serviceId,
+        EMAILJS_CONFIG.templateId,
+        templateParams,
         {
-          from_name: data.get("from_name") as string,
-          from_email: data.get("from_email") as string,
-          phone: data.get("phone") as string,
-          message: data.get("message") as string,
+          publicKey: EMAILJS_CONFIG.publicKey,
         },
-        EMAILJS_PUBLIC_KEY,
       );
+
+      if (response.status < 200 || response.status >= 300) {
+        throw response;
+      }
+
+      console.debug(
+        `[EmailJS] Success response: ${JSON.stringify({
+          status: response.status,
+          text: response.text,
+        })}`,
+      );
+
       setStatus("success");
       form.reset();
     } catch (err) {
-      console.error("EmailJS error:", err);
+      if (err instanceof EmailJSResponseStatus) {
+        console.error(
+          `[EmailJS] Response error: ${JSON.stringify({
+            status: err.status,
+            text: err.text,
+            serviceId: EMAILJS_CONFIG.serviceId,
+            templateId: EMAILJS_CONFIG.templateId,
+            payloadFieldNames,
+          })}`,
+        );
+      } else {
+        console.error("[EmailJS] Unexpected error:", err);
+      }
       setStatus("error");
     }
   }
@@ -51,10 +133,10 @@ export function ContactForm() {
     <form className="contact-form" onSubmit={handleSubmit} ref={formRef}>
       <div className="field-grid">
         <div className="field">
-          <label htmlFor="from_name">Name</label>
+          <label htmlFor={EMAILJS_FIELD_NAMES.fromName}>Name</label>
           <input
-            id="from_name"
-            name="from_name"
+            id={EMAILJS_FIELD_NAMES.fromName}
+            name={EMAILJS_FIELD_NAMES.fromName}
             type="text"
             placeholder="Your full name"
             required
@@ -62,10 +144,10 @@ export function ContactForm() {
           />
         </div>
         <div className="field">
-          <label htmlFor="from_email">Email</label>
+          <label htmlFor={EMAILJS_FIELD_NAMES.fromEmail}>Email</label>
           <input
-            id="from_email"
-            name="from_email"
+            id={EMAILJS_FIELD_NAMES.fromEmail}
+            name={EMAILJS_FIELD_NAMES.fromEmail}
             type="email"
             placeholder="you@example.com"
             required
@@ -76,20 +158,20 @@ export function ContactForm() {
 
       <div className="field-grid">
         <div className="field">
-          <label htmlFor="phone">Phone</label>
+          <label htmlFor={EMAILJS_FIELD_NAMES.phone}>Phone</label>
           <input
-            id="phone"
-            name="phone"
+            id={EMAILJS_FIELD_NAMES.phone}
+            name={EMAILJS_FIELD_NAMES.phone}
             type="tel"
             placeholder="813-252-5559"
             disabled={isSending}
           />
         </div>
         <div className="field">
-          <label htmlFor="message">Message</label>
+          <label htmlFor={EMAILJS_FIELD_NAMES.message}>Message</label>
           <textarea
-            id="message"
-            name="message"
+            id={EMAILJS_FIELD_NAMES.message}
+            name={EMAILJS_FIELD_NAMES.message}
             placeholder="Tell us how we can help."
             rows={5}
             required
