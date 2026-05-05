@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { SiteLogo } from "./site-logo";
-import { navigationLinks, businessInfo } from "@/lib/site-content";
+import { navigationLinks, organization } from "@/lib/site-content";
 
 export function Navigation() {
   const [open, setOpen] = useState(false);
@@ -24,7 +24,7 @@ export function Navigation() {
       <div className="nav-inner">
         <a href="#" className="nav-brand" onClick={closeMenu}>
           <SiteLogo />
-          <span className="nav-brand-name">{businessInfo.name}</span>
+          <span className="nav-brand-name">{organization.brand}</span>
         </a>
 
         <button
