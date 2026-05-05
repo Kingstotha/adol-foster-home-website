@@ -2,21 +2,19 @@ import Image from "next/image";
 
 type SiteLogoProps = {
   className?: string;
-  width?: number;
-  height?: number;
+  title?: string;
 };
 
 export function SiteLogo({
   className,
-  width = 52,
-  height = 52,
+  title = "ADOL GROUP SERVICES PARTNERS logo",
 }: SiteLogoProps) {
   return (
     <Image
-      src="/logo.png"
-      alt="ADOL Foster Home logo — a hand cradling a house with a heart"
-      width={width}
-      height={height}
+      src="/ADOL_FOSTER_HOME_logo.png"
+      alt={title}
+      width={1536}
+      height={1024}
       className={className}
       priority
     />

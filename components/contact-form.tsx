@@ -1,75 +1,117 @@
 "use client";
 
-import { FormEvent, useRef, useState } from "react";
-import emailjs from "@emailjs/browser";
+import { ChangeEvent, FormEvent, useState } from "react";
+import { organization, type Location } from "@/lib/site-content";
 
-/* ------------------------------------------------------------------ */
-/*  EMAILJS CONFIGURATION                                             */
-/* ------------------------------------------------------------------ */
-const EMAILJS_SERVICE_ID = "service_ldkopqg";
-const EMAILJS_TEMPLATE_ID = "template_dz58hgr";
-const EMAILJS_PUBLIC_KEY = "5CI86ngsKD1NtRf2D";
+type ContactFormProps = {
+  locations: Location[];
+};
 
-type Status = "idle" | "sending" | "success" | "error";
+type FormState = {
+  name: string;
+  email: string;
+  phone: string;
+  location: string;
+  message: string;
+};
 
-export function ContactForm() {
-  const formRef = useRef<HTMLFormElement>(null);
-  const [status, setStatus] = useState<Status>("idle");
+const NOT_SURE_VALUE = "not-sure";
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!formRef.current) return;
-
-    setStatus("sending");
-
-    const form = formRef.current;
-    const data = new FormData(form);
-
-    try {
-      await emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        {
-          from_name: data.get("from_name") as string,
-          from_email: data.get("from_email") as string,
-          phone: data.get("phone") as string,
-          message: data.get("message") as string,
-        },
-        EMAILJS_PUBLIC_KEY,
-      );
-      setStatus("success");
-      form.reset();
-    } catch (err) {
-      console.error("EmailJS error:", err);
-      setStatus("error");
-    }
+function getLocationLabel(locations: Location[], locationId: string) {
+  if (locationId === NOT_SURE_VALUE) {
+    return "Not sure yet";
   }
 
-  const isSending = status === "sending";
+  const location = locations.find((item) => item.id === locationId);
+
+  if (!location) {
+    return "Not selected";
+  }
+
+  return `${location.name}, ${location.city}`;
+}
+
+function buildMessageBody(formData: FormState, locationLabel: string) {
+  return [
+    `Name: ${formData.name}`,
+    `Email: ${formData.email}`,
+    formData.phone ? `Phone: ${formData.phone}` : "Phone: Not provided",
+    `Preferred location: ${locationLabel}`,
+    "",
+    "Message:",
+    formData.message,
+  ].join("\n");
+}
+
+function buildInitialState(): FormState {
+  return {
+    name: "",
+    email: "",
+    phone: "",
+    location: "",
+    message: "",
+  };
+}
+
+export function ContactForm({ locations }: ContactFormProps) {
+  const [formData, setFormData] = useState<FormState>(buildInitialState);
+  const [statusMessage, setStatusMessage] = useState("");
+  const [mailtoHref, setMailtoHref] = useState("");
+
+  function handleChange(
+    event: ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >,
+  ) {
+    const { name, value } = event.target;
+    setFormData((current) => ({
+      ...current,
+      [name]: value,
+    }));
+  }
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    const locationLabel = getLocationLabel(locations, formData.location);
+    const subject = `Website inquiry - ${locationLabel}`;
+    const body = buildMessageBody(formData, locationLabel);
+    const nextMailtoHref = `mailto:${organization.email}?subject=${encodeURIComponent(
+      subject,
+    )}&body=${encodeURIComponent(body)}`;
+
+    setMailtoHref(nextMailtoHref);
+    setStatusMessage(
+      "Your email app should open with your message ready to send. If it does not open, use the email link below.",
+    );
+    window.location.href = nextMailtoHref;
+  }
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit} ref={formRef}>
+    <form className="contact-form" onSubmit={handleSubmit}>
       <div className="field-grid">
         <div className="field">
-          <label htmlFor="from_name">Name</label>
+          <label htmlFor="name">Name</label>
           <input
-            id="from_name"
-            name="from_name"
+            id="name"
+            name="name"
             type="text"
+            value={formData.name}
+            onChange={handleChange}
             placeholder="Your full name"
             required
-            disabled={isSending}
           />
         </div>
         <div className="field">
-          <label htmlFor="from_email">Email</label>
+          <label htmlFor="email">Email</label>
           <input
-            id="from_email"
-            name="from_email"
+            id="email"
+            name="email"
             type="email"
+            value={formData.email}
+            onChange={handleChange}
             placeholder="you@example.com"
             required
-            disabled={isSending}
           />
         </div>
       </div>
@@ -81,47 +123,69 @@ export function ContactForm() {
             id="phone"
             name="phone"
             type="tel"
+            value={formData.phone}
+            onChange={handleChange}
             placeholder="813-252-5559"
-            disabled={isSending}
           />
         </div>
         <div className="field">
-          <label htmlFor="message">Message</label>
-          <textarea
-            id="message"
-            name="message"
-            placeholder="Tell us how we can help."
-            rows={5}
+          <label htmlFor="location">
+            Which location are you interested in?
+          </label>
+          <select
+            id="location"
+            name="location"
+            value={formData.location}
+            onChange={handleChange}
             required
-            disabled={isSending}
-          />
+          >
+            <option value="" disabled>
+              Select a location
+            </option>
+            {locations.map((location) => (
+              <option key={location.id} value={location.id}>
+                {location.name}, {location.city}
+              </option>
+            ))}
+            <option value={NOT_SURE_VALUE}>Not sure yet</option>
+          </select>
         </div>
+      </div>
+
+      <div className="field">
+        <label htmlFor="message">Message</label>
+        <textarea
+          id="message"
+          name="message"
+          value={formData.message}
+          onChange={handleChange}
+          placeholder="Tell us how we can help."
+          rows={5}
+          required
+        />
       </div>
 
       <div className="form-meta">
         <p className="helper-text">
-          We&rsquo;ll get back to you as soon as we can.
+          We&rsquo;ll reply as soon as possible. For urgent questions, please
+          call or email directly.
         </p>
-        <button
-          className="button button-solid"
-          type="submit"
-          disabled={isSending}
-        >
-          {isSending ? "Sending..." : "Send Message"}
+        <button className="button button-solid" type="submit">
+          Send Message
         </button>
       </div>
 
-      {status === "success" && (
-        <p className="status-message status-success" aria-live="polite">
-          Message sent! We&rsquo;ll be in touch soon.
+      {statusMessage ? (
+        <p className="status-message" aria-live="polite">
+          {statusMessage}
+          {mailtoHref ? (
+            <>
+              {" "}
+              <a href={mailtoHref}>Open the prepared email.</a>
+            </>
+          ) : null}
         </p>
-      )}
-      {status === "error" && (
-        <p className="status-message status-error" aria-live="polite">
-          Something went wrong. Please try calling us at 813-252-5559 or
-          emailing ADOLFOSTERHOME@GMAIL.COM directly.
-        </p>
-      )}
+      ) : null}
     </form>
   );
 }
